@@ -1,0 +1,23 @@
+{% extends "clinic/base.html" %}
+{% block title %}Mal qəbulu{% endblock %}
+{% block page_title %}Yeni qəbul qeydi{% endblock %}
+
+{% block content %}
+<div class="card-clinic" style="max-width: 640px;">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="mb-3">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+        {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary-clinic">
+      <i class="bi bi-check2" aria-hidden="true"></i> Yadda saxla
+    </button>
+    <a href="{% url 'clinic:goods_receipt_list' %}" class="btn btn-outline-secondary">Ləğv et</a>
+  </form>
+</div>
+{% endblock %}

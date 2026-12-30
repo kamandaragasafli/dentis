@@ -1,0 +1,14 @@
+{% extends "clinic/base.html" %}
+{% block title %}Status yeniləmə{% endblock %}
+{% block page_title %}Status yeniləmə{% endblock %}
+{% block content %}
+<div class="card-clinic" style="max-width: 420px;">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.status.label_tag }}
+    {{ form.status }}
+    {% if form.status.errors %}<div class="text-danger small mt-1">{{ form.status.errors }}</div>{% endif %}
+    <button type="submit" class="btn btn-primary-clinic mt-3">Yadda saxla</button>
+  </form>
+</div>
+{% endblock %}

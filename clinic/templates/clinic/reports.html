@@ -1,0 +1,111 @@
+{% extends "clinic/base.html" %}
+{% block title %}Hesabatlar{% endblock %}
+{% block page_title %}Hesabatlar{% endblock %}
+
+{% block content %}
+<div class="card-clinic mb-3">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-md-3">
+      {{ filter_form.date_from.label_tag }}
+      {{ filter_form.date_from }}
+    </div>
+    <div class="col-md-3">
+      {{ filter_form.date_to.label_tag }}
+      {{ filter_form.date_to }}
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary-clinic w-100">
+        <i class="bi bi-funnel" aria-hidden="true"></i> Hesabla
+      </button>
+    </div>
+  </form>
+  <p class="text-muted small mt-2 mb-0">Dövr: {{ date_from|date:"d.m.Y" }} — {{ date_to|date:"d.m.Y" }}</p>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-sm-6 col-lg-3">
+    <div class="stat-card">
+      <i class="bi bi-receipt" aria-hidden="true"></i>
+      <div class="stat-label mt-2">Toplam sifariş</div>
+      <div class="stat-value">{{ total_orders }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="stat-card">
+      <i class="bi bi-check2-circle" aria-hidden="true"></i>
+      <div class="stat-label mt-2">Tamamlanmış</div>
+      <div class="stat-value">{{ completed_orders }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="stat-card">
+      <i class="bi bi-cash-coin" aria-hidden="true"></i>
+      <div class="stat-label mt-2">Gəlir (AZN)</div>
+      <div class="stat-value">{{ total_revenue }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="stat-card">
+      <i class="bi bi-box-seam" aria-hidden="true"></i>
+      <div class="stat-label mt-2">Mal dəyəri (AZN)</div>
+      <div class="stat-value">{{ total_goods_cost }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card-clinic h-100">
+      <h6 class="mb-3">Status üzrə bölgü</h6>
+      <table class="table table-sm mb-0">
+        <tbody>
+          {% for row in orders_by_status %}
+          <tr>
+            <td>{{ row.status }}</td>
+            <td class="text-end">{{ row.count }}</td>
+          </tr>
+          {% empty %}
+          <tr><td class="text-muted">Məlumat yoxdur</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card-clinic h-100">
+      <h6 class="mb-3">Ən çox göstərilən xidmətlər</h6>
+      <table class="table table-sm mb-0">
+        <tbody>
+          {% for row in top_services %}
+          <tr>
+            <td>{{ row.service_name }}</td>
+            <td class="text-end">{{ row.count }} ədəd</td>
+            <td class="text-end">{{ row.revenue }} ₼</td>
+          </tr>
+          {% empty %}
+          <tr><td class="text-muted">Məlumat yoxdur</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% if low_stock_items %}
+<div class="card-clinic mt-3">
+  <h6 class="mb-3 text-danger">
+    <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Az qalan materiallar
+  </h6>
+  <table class="table table-sm mb-0">
+    <tbody>
+      {% for item in low_stock_items %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td class="text-end">{{ item.quantity }} {{ item.unit }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}
